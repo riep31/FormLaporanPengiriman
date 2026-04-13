@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+/* ====== PAGE SETTING (PENTING) ====== */
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+/* ====== GLOBAL ====== */
+body {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin: 0;
+}
+
+.container {
+  width: 1000px;
+  margin: auto;
+}
+
+/* ====== TABLE ====== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #000;
+  padding: 5px;
+  vertical-align: middle;
+}
+
+.center {
+  text-align: center;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.check {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ====== BUTTON ====== */
+.no-print {
+  margin: 10px;
+}
+
+button {
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ====== PRINT ====== */
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  table {
+    page-break-inside: avoid;
+  }
+
+  td, th {
+    font-size: 11px;
+    padding: 4px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- BUTTON -->
+<div class="no-print">
+  <button onclick="downloadPDF()">Download PDF</button>
+</div>
+
+<div class="container">
+
+<!-- HEADER -->
+<table>
+  <tr>
+    <td rowspan="4" style="width:120px;"></td>
+    <td rowspan="5" class="center title">Form Laporan Pengiriman</td>
+    <td>Nomor Dokumen</td>
+    <td>: DEE-YI-SX-XX-003-13</td>
+  </tr>
+  <tr>
+    <td>Status Dokumen</td>
+    <td>: Dikendalikan</td>
+  </tr>
+  <tr>
+    <td>Revisi</td>
+    <td>: 03</td>
+  </tr>
+  <tr>
+    <td>Tanggal Terbit</td>
+    <td>: 13 April 2022</td>
+  </tr>
+  <tr>
+    <td>PT. DAGSAP ENDURA EATORE</td>
+    <td>Halaman</td>
+    <td>: 1 dari 1</td>
+  </tr>
+</table>
+
+<br>
+
+<!-- TABEL -->
+<table>
+  <tr>
+    <th colspan="6">KOLOM CHECK LIST PERSIAPAN PENGIRIMAN</th>
+  </tr>
+  <tr>
+    <th colspan="2">DOKUMEN</th>
+    <th colspan="2">KONDISI KENDARAAN</th>
+    <th colspan="2">Diperiksa Oleh</th>
+  </tr>
+
+  <tr>
+    <td>SIM</td><td id="sim" class="check"></td>
+    <td>OLI</td><td id="oli" class="check"></td>
+    <td rowspan="2">Ttd</td><td rowspan="2"></td>
+  </tr>
+  <tr>
+    <td>STNK</td><td id="stnk" class="check"></td>
+    <td>AIR RADIATOR</td><td id="radiator" class="check"></td>
+  </tr>
+  <tr>
+    <td>BUKU KIR</td><td id="kir" class="check"></td>
+    <td>LAMPU</td><td id="lampu" class="check"></td>
+    <td rowspan="2">Nama</td><td rowspan="2"></td>
+  </tr>
+  <tr>
+    <td>SURAT JALAN & PO</td><td id="sj" class="check"></td>
+    <td>DONGKRAK & PIPA</td><td id="dongkrak" class="check"></td>
+  </tr>
+  <tr>
+    <td>COA</td><td id="coa" class="check"></td>
+    <td>P3K</td><td id="p3k" class="check"></td>
+    <td colspan="2" class="center">Checker / Adm / Co SSD</td>
+  </tr>
+  <tr>
+    <td>IBM BOGOR</td><td id="bogor" class="check"></td>
+    <td>KUNCI RODA</td><td id="kunci" class="check"></td>
+    <td>Note</td><td>WAJIB CEK SEBELUM LOADING</td>
+  </tr>
+  <tr>
+    <td>IBM BEKASI</td><td id="bekasi" class="check"></td>
+    <td>BAN CADANGAN & GEMBOK</td><td id="ban" class="check"></td>
+    <td></td><td></td>
+  </tr>
+  <tr>
+    <td>SIPA</td><td id="sipa" class="check"></td>
+    <td>KEBERSIHAN RUANG KEMUDI</td><td id="kemudi" class="check"></td>
+    <td></td><td></td>
+  </tr>
+  <tr>
+    <td></td><td></td>
+    <td>KEBERSIHAN BOX LANTAI ATAP DAN DINDING</td><td id="box" class="check"></td>
+    <td></td><td></td>
+  </tr>
+</table>
+
+<br>
+
+<!-- FOOTER -->
+<table>
+  <tr>
+    <td>Nopol :</td><td id="nopol"></td>
+    <td>Driver :</td><td id="driver"></td>
+    <td>Kenek :</td><td id="kenek"></td>
+  </tr>
+</table>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+// checklist
+function check(id) {
+  const val = params.get(id);
+  if (val && val.toLowerCase() === "true") {
+    document.getElementById(id).innerHTML = "✔";
+  }
+}
+
+[
+"sim","stnk","kir","sj","coa","bogor","bekasi","sipa",
+"oli","radiator","lampu","dongkrak","p3k","kunci","ban","kemudi","box"
+].forEach(check);
+
+// text
+document.getElementById("nopol").innerText = params.get("nopol") || "";
+document.getElementById("driver").innerText = params.get("driver") || "";
+document.getElementById("kenek").innerText = params.get("kenek") || "";
+
+// print
+function downloadPDF() {
+  window.print();
+}
+</script>
+
+</body>
+</html>
